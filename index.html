@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseTune — YT Music Equalizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-logo">♪</div>
+        <div>
+          <h1>PulseTune</h1>
+          <p>YT Music Equalizer</p>
+        </div>
+      </div>
+
+      <div class="upload-card glass-inner">
+        <h3>Add Songs</h3>
+        <p>Import local MP3 / WAV files into the player playlist.</p>
+        <label class="upload-btn">
+          <input type="file" id="audioUpload" accept="audio/*" multiple />
+          Upload Music
+        </label>
+      </div>
+
+      <div class="playlist-card glass-inner">
+        <div class="section-head">
+          <h3>Playlist</h3>
+          <span id="songCount">0 songs</span>
+        </div>
+        <ul id="playlist" class="playlist"></ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-panel">
+      <section class="hero glass">
+        <div class="hero-left">
+          <div class="album-wrap">
+            <div class="album-glow"></div>
+            <div class="album-art" id="albumArt">
+              <div class="album-placeholder">
+                <span>YT</span>
+                <small>Music</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-meta">
+            <div class="now-playing">NOW PLAYING</div>
+            <h2 id="trackTitle">No song selected</h2>
+            <p id="trackArtist">Upload songs to start the player</p>
+
+            <div class="track-stats">
+              <div class="mini-pill">
+                <span class="dot red"></span>
+                Live Equalizer
+              </div>
+              <div class="mini-pill">
+                <span class="dot purple"></span>
+                Glass UI
+              </div>
+              <div class="mini-pill">
+                <span class="dot pink"></span>
+                Visualizer
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="visualizer-card glass-inner">
+            <div class="section-head">
+              <h3>Visualizer</h3>
+              <span id="audioStatus">Idle</span>
+            </div>
+            <canvas id="visualizer"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="player-panel glass">
+        <div class="player-top">
+          <div class="seek-wrap">
+            <span id="currentTime">0:00</span>
+            <input type="range" id="seekBar" min="0" max="100" value="0" />
+            <span id="duration">0:00</span>
+          </div>
+        </div>
+
+        <div class="player-bottom">
+          <div class="controls-left">
+            <button class="control-btn" id="prevBtn" title="Previous">⏮</button>
+            <button class="control-btn play-btn" id="playPauseBtn" title="Play / Pause">▶</button>
+            <button class="control-btn" id="nextBtn" title="Next">⏭</button>
+          </div>
+
+          <div class="controls-center">
+            <div class="volume-wrap">
+              <span>🔊</span>
+              <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.8" />
+            </div>
+          </div>
+
+          <div class="controls-right">
+            <button class="action-btn" id="muteBtn">Mute</button>
+            <button class="action-btn" id="shuffleBtn">Shuffle</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="eq-panel glass">
+          <div class="section-head">
+            <h3>Equalizer</h3>
+            <span>Real Web Audio API</span>
+          </div>
+
+          <div class="eq-sliders">
+            <div class="eq-slider-card glass-inner">
+              <label for="bassControl">Bass</label>
+              <input type="range" id="bassControl" min="-20" max="20" value="0" />
+              <span id="bassValue">0 dB</span>
+            </div>
+
+            <div class="eq-slider-card glass-inner">
+              <label for="midControl">Mid</label>
+              <input type="range" id="midControl" min="-20" max="20" value="0" />
+              <span id="midValue">0 dB</span>
+            </div>
+
+            <div class="eq-slider-card glass-inner">
+              <label for="trebleControl">Treble</label>
+              <input type="range" id="trebleControl" min="-20" max="20" value="0" />
+              <span id="trebleValue">0 dB</span>
+            </div>
+          </div>
+
+          <div class="preset-wrap">
+            <button class="preset-btn active" data-preset="flat">Flat</button>
+            <button class="preset-btn" data-preset="bassBoost">Bass Boost</button>
+            <button class="preset-btn" data-preset="pop">Pop</button>
+            <button class="preset-btn" data-preset="rock">Rock</button>
+            <button class="preset-btn" data-preset="vocal">Vocal</button>
+            <button class="preset-btn" data-preset="electronic">Electronic</button>
+          </div>
+        </div>
+
+        <div class="info-panel glass">
+          <div class="section-head">
+            <h3>Now Playing Queue</h3>
+            <span id="queueInfo">Waiting for songs</span>
+          </div>
+
+          <div class="queue-card glass-inner">
+            <div class="queue-row">
+              <span>Current Track</span>
+              <strong id="queueCurrent">None</strong>
+            </div>
+            <div class="queue-row">
+              <span>Next Track</span>
+              <strong id="queueNext">None</strong>
+            </div>
+            <div class="queue-row">
+              <span>Mode</span>
+              <strong id="queueMode">Normal</strong>
+            </div>
+            <div class="queue-row">
+              <span>Visualizer</span>
+              <strong>Reactive Spectrum</strong>
+            </div>
+            <div class="queue-row">
+              <span>Theme</span>
+              <strong>Glass + YT Music</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="audioPlayer" crossorigin="anonymous"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
